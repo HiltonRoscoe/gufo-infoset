@@ -1,0 +1,87 @@
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/infoset#coverage> a owl:Ontology ;
+    dc:title "gUFO-XML Information Set clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology. Definitions are not copied from the recommendation."@en .
+
+infoset:Coverage-1_0 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.0" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/infoset#InformationSet> ;
+    rdfs:label "1.0 coverage"@en .
+
+infoset:Coverage-2_0 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.0" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/infoset#InformationItem> ;
+    rdfs:label "2.0 coverage"@en .
+
+infoset:Coverage-2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/infoset#DocumentInformationItem> ;
+    rdfs:label "2.1 coverage"@en .
+
+infoset:Coverage-2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/infoset#ElementInformationItem> ;
+    rdfs:label "2.2 coverage"@en .
+
+infoset:Coverage-2_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/infoset#AttributeInformationItem> ;
+    rdfs:label "2.3 coverage"@en .
+
+infoset:Coverage-2_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/infoset#ProcessingInstructionInformationItem> ;
+    rdfs:label "2.4 coverage"@en .
+
+infoset:Coverage-2_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/infoset#UnexpandedEntityReferenceInformationItem> ;
+    rdfs:label "2.5 coverage"@en .
+
+infoset:Coverage-2_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/infoset#CharacterInformationItem> ;
+    rdfs:label "2.6 coverage"@en .
+
+infoset:Coverage-2_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/infoset#CommentInformationItem> ;
+    rdfs:label "2.7 coverage"@en .
+
+infoset:Coverage-2_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.8" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/infoset#DocumentTypeDeclarationInformationItem> ;
+    rdfs:label "2.8 coverage"@en .
+
+infoset:Coverage-2_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.9" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/infoset#UnparsedEntityInformationItem> ;
+    rdfs:label "2.9 coverage"@en .
+
+infoset:Coverage-2_10 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.10" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/infoset#NotationInformationItem> ;
+    rdfs:label "2.10 coverage"@en .
+
+infoset:Coverage-2_11 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.11" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/infoset#NamespaceInformationItem> ;
+    rdfs:label "2.11 coverage"@en .

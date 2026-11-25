@@ -1,0 +1,30 @@
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# T2 already matched for XML 1.0 and for Namespaces. This module does not
+# owl:imports either ontology, and it does not subclass their classes.
+# markup:alignsWith is the alignment property declared in gufo-markup.
+# It is not declared again here. Each pair names the same idea.
+# An information item remains disjoint from xml1:Element in the items module.
+
+<https://hiltonroscoe.com/ns/gufo/infoset#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/infoset#information-items> ;
+    dc:title "gUFO-XML Information Set alignment"@en ;
+    rdfs:comment "Alignment only. Same idea, different constraints. Not an import and not a subclass."@en .
+
+infoset:DocumentInformationItem markup:alignsWith xml1:Document .
+infoset:ElementInformationItem markup:alignsWith xml1:Element .
+infoset:AttributeInformationItem markup:alignsWith xml1:Attribute .
+infoset:ProcessingInstructionInformationItem markup:alignsWith xml1:ProcessingInstruction .
+infoset:UnexpandedEntityReferenceInformationItem markup:alignsWith xml1:EntityReference .
+infoset:CharacterInformationItem markup:alignsWith xml1:Character .
+infoset:CommentInformationItem markup:alignsWith xml1:Comment .
+infoset:DocumentTypeDeclarationInformationItem markup:alignsWith xml1:DocumentTypeDeclaration .
+infoset:UnparsedEntityInformationItem markup:alignsWith xml1:Entity .
+infoset:NotationInformationItem markup:alignsWith xml1:Notation .
+infoset:NamespaceInformationItem markup:alignsWith xmlns:PrefixBinding .

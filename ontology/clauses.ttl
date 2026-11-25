@@ -1,0 +1,142 @@
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/infoset#clauses> a owl:Ontology ;
+    dc:title "gUFO-XML Information Set clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration for the information set and the eleven item types. Numbers and headings only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+infoset:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "1 Introduction"@en .
+
+infoset:Clause-1_0 a cov:Clause ;
+    cov:parentClause infoset:Clause-1 ;
+    cov:clauseNumber "1.0" ;
+    cov:clauseTitle "Information set"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1.0 Information set"@en .
+
+infoset:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ;
+    cov:clauseTitle "Information items"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "2 Information items"@en .
+
+infoset:Clause-2_0 a cov:Clause ;
+    cov:parentClause infoset:Clause-2 ;
+    cov:clauseNumber "2.0" ;
+    cov:clauseTitle "Information item"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.0 Information item"@en .
+
+infoset:Clause-2_1 a cov:Clause ;
+    cov:parentClause infoset:Clause-2 ;
+    cov:clauseNumber "2.1" ;
+    cov:clauseTitle "Document information item"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.1 Document information item"@en .
+
+infoset:Clause-2_2 a cov:Clause ;
+    cov:parentClause infoset:Clause-2 ;
+    cov:clauseNumber "2.2" ;
+    cov:clauseTitle "Element information items"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.2 Element information items"@en .
+
+infoset:Clause-2_3 a cov:Clause ;
+    cov:parentClause infoset:Clause-2 ;
+    cov:clauseNumber "2.3" ;
+    cov:clauseTitle "Attribute information items"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.3 Attribute information items"@en .
+
+infoset:Clause-2_4 a cov:Clause ;
+    cov:parentClause infoset:Clause-2 ;
+    cov:clauseNumber "2.4" ;
+    cov:clauseTitle "Processing instruction information items"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.4 Processing instruction information items"@en .
+
+infoset:Clause-2_5 a cov:Clause ;
+    cov:parentClause infoset:Clause-2 ;
+    cov:clauseNumber "2.5" ;
+    cov:clauseTitle "Unexpanded entity reference information items"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.5 Unexpanded entity reference information items"@en .
+
+infoset:Clause-2_6 a cov:Clause ;
+    cov:parentClause infoset:Clause-2 ;
+    cov:clauseNumber "2.6" ;
+    cov:clauseTitle "Character information items"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.6 Character information items"@en .
+
+infoset:Clause-2_7 a cov:Clause ;
+    cov:parentClause infoset:Clause-2 ;
+    cov:clauseNumber "2.7" ;
+    cov:clauseTitle "Comment information items"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.7 Comment information items"@en .
+
+infoset:Clause-2_8 a cov:Clause ;
+    cov:parentClause infoset:Clause-2 ;
+    cov:clauseNumber "2.8" ;
+    cov:clauseTitle "Document type declaration information item"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.8 Document type declaration information item"@en .
+
+infoset:Clause-2_9 a cov:Clause ;
+    cov:parentClause infoset:Clause-2 ;
+    cov:clauseNumber "2.9" ;
+    cov:clauseTitle "Unparsed entity information items"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.9 Unparsed entity information items"@en .
+
+infoset:Clause-2_10 a cov:Clause ;
+    cov:parentClause infoset:Clause-2 ;
+    cov:clauseNumber "2.10" ;
+    cov:clauseTitle "Notation information items"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.10 Notation information items"@en .
+
+infoset:Clause-2_11 a cov:Clause ;
+    cov:parentClause infoset:Clause-2 ;
+    cov:clauseNumber "2.11" ;
+    cov:clauseTitle "Namespace information items"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.11 Namespace information items"@en .

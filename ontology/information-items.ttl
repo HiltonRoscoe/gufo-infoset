@@ -1,0 +1,156 @@
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+skos:definition a owl:AnnotationProperty .
+
+# Reference rows, before the axioms. Particular, then stereotype, on every class.
+#
+# XML 1.0. T2. Cited edition "XML 1.0 (Third Edition), 4 February 2004".
+# Modeled edition "XML 1.0 (Fifth Edition, 26 November 2008)".
+# The undated latest-version address is not an edition match. T3 does not apply.
+# This module does not owl:imports https://hiltonroscoe.com/ns/gufo/xml#.
+# An information item is an abstract description. It is not an XML element.
+# Where the idea is the same, ontology/alignment.ttl states markup:alignsWith.
+# That triple is not a subclass.
+#
+# Namespaces. T2. Cited edition "Namespaces in XML, 14 January 1999".
+# Modeled edition "Namespaces in XML 1.0 (Third Edition, 8 December 2009)".
+# Latest version is not an edition match. This module does not import
+# https://hiltonroscoe.com/ns/gufo/xmlns#. The namespace information item
+# aligns with the prefix binding. It is not the attribute that spells the
+# declaration, and it is not a relator.
+#
+# Each class below is an abstract individual, then gufo:AbstractIndividualType.
+# No class is a gufo:Kind of gufo:Object. No class is a quality. No gloss is a process.
+
+<https://hiltonroscoe.com/ns/gufo/infoset#information-items> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/infoset#> ;
+    dc:title "gUFO-XML Information Set information items"@en ;
+    rdfs:comment "Phase 2. The information set and the eleven item types. Abstract individuals. Not XML elements."@en .
+
+infoset:InformationSet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "information set"@en ;
+    skos:definition "An abstract data set of information items for one document that meets the well-formedness and namespace conditions of the cited specifications."@en ;
+    cov:clauseNumber "1.0" ;
+    rdfs:comment "Abstract individual, then gufo:AbstractIndividualType. The set is not an information item and not an XML document."@en .
+
+infoset:InformationItem a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith infoset:InformationSet ;
+    owl:disjointWith xml1:Element ;
+    rdfs:label "information item"@en ;
+    skos:definition "An abstract description of one part of a document. The description has named properties. It is not the markup it describes."@en ;
+    cov:clauseNumber "2.0" ;
+    rdfs:comment "Abstract individual, then gufo:AbstractIndividualType. An information item is not an XML element. xml1:Element is the element. That axiom is false of this class."@en .
+
+infoset:DocumentInformationItem a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:InformationItem ;
+    rdfs:label "document information item"@en ;
+    skos:definition "The information item from which the other items of a parsed document are reached. A set built by other means is not given the cardinalities of a parsed document."@en ;
+    cov:clauseNumber "2.1" ;
+    rdfs:comment "Abstract individual, then gufo:AbstractIndividualType. The item describes a document. It is not that document."@en .
+
+infoset:ElementInformationItem a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:InformationItem ;
+    rdfs:label "element information item"@en ;
+    skos:definition "An abstract description of one element. One of them is the document element. The others are reached through children of an element description."@en ;
+    cov:clauseNumber "2.2" ;
+    rdfs:comment "Abstract individual, then gufo:AbstractIndividualType. The description corresponds to an element and is not the element."@en .
+
+infoset:AttributeInformationItem a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:InformationItem ;
+    rdfs:label "attribute information item"@en ;
+    skos:definition "An abstract description of one attribute, including a namespace declaration attribute. The description is not the attribute mode and not the element."@en ;
+    cov:clauseNumber "2.3" ;
+    rdfs:comment "Abstract individual, then gufo:AbstractIndividualType. xml1:Attribute inheres in an element. That axiom is false of this description."@en .
+
+infoset:ProcessingInstructionInformationItem a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:InformationItem ;
+    rdfs:label "processing instruction information item"@en ;
+    skos:definition "An abstract description of one processing instruction. The description is not the processing-instruction markup."@en ;
+    cov:clauseNumber "2.4" ;
+    rdfs:comment "Abstract individual, then gufo:AbstractIndividualType. The owner markup class is not this item."@en .
+
+infoset:UnexpandedEntityReferenceInformationItem a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:InformationItem ;
+    rdfs:label "unexpanded entity reference information item"@en ;
+    skos:definition "An abstract description standing where a general entity reference was not replaced by its replacement text."@en ;
+    cov:clauseNumber "2.5" ;
+    rdfs:comment "Abstract individual, then gufo:AbstractIndividualType. xml1:EntityReference is the reference markup. That axiom is false of this item."@en .
+
+infoset:CharacterInformationItem a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:InformationItem ;
+    rdfs:label "character information item"@en ;
+    skos:definition "An abstract description of one data character. The ISO/IEC 10646 code chart is not axiomatized: the citation says the latest version, and that text is not pinned here."@en ;
+    cov:clauseNumber "2.6" ;
+    rdfs:comment "Abstract individual, then gufo:AbstractIndividualType. The item is not the character production of the modeled XML edition."@en .
+
+infoset:CommentInformationItem a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:InformationItem ;
+    rdfs:label "comment information item"@en ;
+    skos:definition "An abstract description of one comment. The description is not the comment markup."@en ;
+    cov:clauseNumber "2.7" ;
+    rdfs:comment "Abstract individual, then gufo:AbstractIndividualType. xml1:Comment is markup. That axiom is false of this item."@en .
+
+infoset:DocumentTypeDeclarationInformationItem a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:InformationItem ;
+    rdfs:label "document type declaration information item"@en ;
+    skos:definition "An abstract description of the document type declaration, when the document has one."@en ;
+    cov:clauseNumber "2.8" ;
+    rdfs:comment "Abstract individual, then gufo:AbstractIndividualType. The item is not the document type declaration markup."@en .
+
+infoset:UnparsedEntityInformationItem a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:InformationItem ;
+    rdfs:label "unparsed entity information item"@en ;
+    skos:definition "An abstract description of one unparsed entity declared in the document type declaration. Parsed entities are not this item."@en ;
+    cov:clauseNumber "2.9" ;
+    rdfs:comment "Abstract individual, then gufo:AbstractIndividualType. xml1:Entity is a storage unit and includes parsed entities. Those axioms are false of this item."@en .
+
+infoset:NotationInformationItem a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:InformationItem ;
+    rdfs:label "notation information item"@en ;
+    skos:definition "An abstract description of one notation declared for the document."@en ;
+    cov:clauseNumber "2.10" ;
+    rdfs:comment "Abstract individual, then gufo:AbstractIndividualType. The item is not the notation of the modeled XML edition."@en .
+
+infoset:NamespaceInformationItem a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:InformationItem ;
+    rdfs:label "namespace information item"@en ;
+    skos:definition "An abstract description of one prefix binding in scope for an element, including the built-in binding of the xml prefix."@en ;
+    cov:clauseNumber "2.11" ;
+    rdfs:comment "Abstract individual, then gufo:AbstractIndividualType. The binding is not the attribute that spells it. It is not a relator: a relator mediates endurants, and this item does not."@en .
+
+[ a owl:AllDisjointClasses ;
+  owl:members (
+    infoset:DocumentInformationItem
+    infoset:ElementInformationItem
+    infoset:AttributeInformationItem
+    infoset:ProcessingInstructionInformationItem
+    infoset:UnexpandedEntityReferenceInformationItem
+    infoset:CharacterInformationItem
+    infoset:CommentInformationItem
+    infoset:DocumentTypeDeclarationInformationItem
+    infoset:UnparsedEntityInformationItem
+    infoset:NotationInformationItem
+    infoset:NamespaceInformationItem
+  )
+] .
+
+infoset:containsItem a owl:ObjectProperty ;
+    rdfs:domain infoset:InformationSet ;
+    rdfs:range infoset:InformationItem ;
+    rdfs:label "contains item"@en ;
+    skos:definition "Relates an information set to an information item that belongs to it."@en .
+
+infoset:hasChild a owl:ObjectProperty ;
+    rdfs:domain infoset:InformationItem ;
+    rdfs:range infoset:InformationItem ;
+    rdfs:label "has child"@en ;
+    skos:definition "Relates an information item to an information item reached directly from it in the order the recommendation describes."@en .
