@@ -8,7 +8,7 @@
 # A negative entailment, including an expected count of 0, fails the gate.
 <https://hiltonroscoe.com/ns/gufo/infoset#foundational-cq> a owl:Ontology ;
     dc:title "gUFO-XML Information Set Phase 1 competency questions"@en ;
-    rdfs:comment "The spine imports gUFO and markup. An element information item is an information item. An information item is disjoint from an XML element. The negative is that disjoint axiom and an inconsistency probe, not a count of zero."@en .
+    rdfs:comment "The spine imports gUFO and markup. An element information item is an information item and an abstract individual. It is not a subclass of an element. Same-idea pairs use markup:alignsWith. The negative is the disjointness of an information item and an information set."@en .
 
 <https://hiltonroscoe.com/ns/gufo/infoset#cq-imports-gufo> a cq:Question ;
     cq:id "imports-gufo" ;
@@ -68,19 +68,22 @@
         }
         """ .
 
-<https://hiltonroscoe.com/ns/gufo/infoset#cq-item-disjoint-element> a cq:Question ;
-    cq:id "information-item-disjoint-xml-element" ;
+<https://hiltonroscoe.com/ns/gufo/infoset#cq-item-abstract> a cq:Question ;
+    cq:id "information-item-is-abstract-individual" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK {
+          <https://hiltonroscoe.com/ns/gufo/infoset#InformationItem>
+            rdfs:subClassOf <http://purl.org/nemo/gufo#AbstractIndividual>
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/infoset#cq-item-disjoint-set> a cq:Question ;
+    cq:id "information-item-disjoint-information-set" ;
     cq:polarity "negative" ;
     cq:form "disjoint" ;
     cq:left <https://hiltonroscoe.com/ns/gufo/infoset#InformationItem> ;
-    cq:right <https://hiltonroscoe.com/ns/gufo/xml#Element> .
-
-<https://hiltonroscoe.com/ns/gufo/infoset#cq-item-and-element> a cq:Question ;
-    cq:id "information-item-and-xml-element-inconsistent" ;
-    cq:polarity "negative" ;
-    cq:form "inconsistency" ;
-    cq:probe """
-        @prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
-        @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
-        infoset:forbiddenItemAndElement a infoset:InformationItem , xml1:Element .
-        """ .
+    cq:right <https://hiltonroscoe.com/ns/gufo/infoset#InformationSet> .

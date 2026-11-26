@@ -70,6 +70,17 @@ class FoundationalGateTest {
                     "https://hiltonroscoe.com/ns/gufo/grove#")) {
                 assertFalse(text.contains("owl:imports <" + iri + ">"), file + " imports " + iri);
             }
+            assertFalse(text.contains("https://hiltonroscoe.com/ns/gufo/infoset#xml-element-declaration"),
+                    file + " imports a local element declaration");
+            for (String banned : List.of(
+                    "xml1:Element a owl:Class",
+                    "<https://hiltonroscoe.com/ns/gufo/xml#Element> a owl:Class",
+                    "owl:disjointWith xml1:Element",
+                    "owl:disjointWith <https://hiltonroscoe.com/ns/gufo/xml#Element>",
+                    "rdfs:subClassOf xml1:Element",
+                    "rdfs:subClassOf <https://hiltonroscoe.com/ns/gufo/xml#Element>")) {
+                assertFalse(text.contains(banned), file + " contains " + banned);
+            }
         }
         var editionViolations = ReferenceAudit.check(NS, recorded, List.of());
         assertTrue(editionViolations.isEmpty(), editionViolations.toString());
@@ -84,6 +95,8 @@ class FoundationalGateTest {
             assertFalse(text.contains("infoset:Document"), relative);
         }
         assertFalse(Files.exists(ROOT.resolve("ontology/smoke-test.ttl")));
+        assertFalse(Files.exists(ROOT.resolve("ontology/xml-element-declaration.ttl")),
+                "the spine does not redeclare xml1:Element");
 
         var editions = editionFiles();
         String clauses = Files.readString(ROOT.resolve("ontology/clauses.ttl"), StandardCharsets.UTF_8);
@@ -119,9 +132,7 @@ class FoundationalGateTest {
                 ROOT.resolve("ontology/provisions.tsv"));
         var gate = new Gate(NS, files, List.of(
                 new SupportOntology(Bundled.GUFO_IRI, Bundled.gufoOntology()),
-                new SupportOntology(MARKUP, markup),
-                new SupportOntology(NS + "xml-element-declaration",
-                        ROOT.resolve("ontology/xml-element-declaration.ttl"))),
+                new SupportOntology(MARKUP, markup)),
                 List.of(Bundled.gufoShapes()), cqs, coverage);
         var result = gate.run();
         assertTrue(result.passed(), result.report());

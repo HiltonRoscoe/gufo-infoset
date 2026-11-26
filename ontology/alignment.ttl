@@ -10,7 +10,7 @@
 # owl:imports either ontology, and it does not subclass their classes.
 # markup:alignsWith is the alignment property declared in gufo-markup.
 # It is not declared again here. Each pair names the same idea.
-# An information item remains disjoint from xml1:Element in the items module.
+# An information item is an abstract individual. It is not a subclass of an element.
 
 <https://hiltonroscoe.com/ns/gufo/infoset#alignment> a owl:Ontology ;
     owl:imports <https://hiltonroscoe.com/ns/gufo/infoset#information-items> ;

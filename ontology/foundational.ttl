@@ -6,14 +6,12 @@
 
 <https://hiltonroscoe.com/ns/gufo/infoset#> a owl:Ontology ;
     owl:imports <http://purl.org/nemo/gufo#> ,
-               <https://hiltonroscoe.com/ns/gufo/markup#> ,
-               <https://hiltonroscoe.com/ns/gufo/infoset#xml-element-declaration> ;
+               <https://hiltonroscoe.com/ns/gufo/markup#> ;
     dc:title "gUFO-XML Information Set spine"@en ;
     rdfs:comment """
-        Phase 1 spine. gUFO and markup are imported. The only other import is
-        ontology/xml-element-declaration.ttl, which declares the XML element class
-        so a disjoint axiom is OWL 2 DL. That file is not the XML ontology.
-        No domain class is declared. Classes are in ontology/information-items.ttl,
+        Phase 1 spine. The only imports are gUFO and markup.
+        No domain class is declared. The element class is not declared here.
+        Classes are in ontology/information-items.ttl,
         after the rows in docs/clause-map.md. Queue edges to XML 1.0 and Namespaces
         are not owl:imports.
 

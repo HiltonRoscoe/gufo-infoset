@@ -26,8 +26,7 @@ Informative material (DOM, XPointer, the relative-namespace-URI note, and the RD
 |---|---|---|
 | gUFO | Import | The spine |
 | markup | Import | The spine. `alignsWith` stays declared there, not in this ontology |
-| XML element class | Declaration only | `ontology/xml-element-declaration.ttl`, imported so the disjoint axiom is OWL 2 DL. No particular, no stereotype, no subclass, and not an import of the XML ontology |
-| XML 1.0, Namespaces | Queue edge | Citation and alignment only |
+| XML 1.0, Namespaces | Queue edge | Citation and alignment only. The element class stays in the XML ontology. This ontology does not declare it. |
 | Information set and the eleven item types | Domain classes | `ontology/information-items.ttl` |
 
 Every class names the particular first: abstract individual, then `gufo:AbstractIndividualType`. None is a quality, a process, a relator, or a `gufo:Kind` of `gufo:Object`.
@@ -35,7 +34,7 @@ Every class names the particular first: abstract individual, then `gufo:Abstract
 | Phase | Module | What is in this revision |
 |---|---|---|
 | P1 | `ontology/foundational.ttl` | Spine. No domain class. |
-| P2 | `ontology/information-items.ttl` | The information set, the information item, and the eleven item types. Pairwise disjoint item types. An information item is disjoint from `xml1:Element`. |
+| P2 | `ontology/information-items.ttl` | The information set, the information item, and the eleven item types. Pairwise disjoint item types. An information item is an abstract individual and is not a subclass of an element. |
 | P2 | `ontology/alignment.ttl` | `markup:alignsWith` for the same idea. |
 | P2 | `ontology/references.ttl` | Citation records. Not in the reasoned graph. |
 | Later | property tables | Named properties of each item, including unknown, no value, and a known value. Not in this revision. |
