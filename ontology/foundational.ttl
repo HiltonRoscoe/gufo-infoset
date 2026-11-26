@@ -1,0 +1,50 @@
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/infoset#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+               <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XML Information Set spine"@en ;
+    rdfs:comment """
+        Phase 1 spine. The only imports are gUFO and markup.
+        No domain class is declared. The element class is not declared here.
+        Classes are in ontology/information-items.ttl,
+        after the rows in docs/clause-map.md. Queue edges to XML 1.0 and Namespaces
+        are not owl:imports.
+
+        Edition test, before any import of a wave-0 ontology.
+        The normative XML entry names XML 1.0 (Third Edition), 4 February 2004,
+        and gives the undated address of the latest version. gUFO-XML models
+        XML 1.0 (Fifth Edition, 26 November 2008). The strings do not match.
+        Latest version is not an edition match. The information set follows the
+        version of the document, which may be XML 1.1. The text does not say that
+        Fifth Edition axioms hold for every edition it allows, so T3 does not apply.
+        T2. Citation in ontology/references.ttl. Not an import. Not a subclass.
+        An information item is not an XML element. Where the idea is the same,
+        ontology/alignment.ttl uses https://hiltonroscoe.com/ns/gufo/markup#alignsWith.
+
+        The normative Namespaces entry names Namespaces in XML, 14 January 1999,
+        and gives the undated address of the latest version. gUFO-XMLNS models
+        Namespaces in XML 1.0 (Third Edition, 8 December 2009). The strings do
+        not match. Latest version is not an edition match. Namespaces in XML 1.1
+        is also cited. T3 does not apply. T2. Citation. Not an import.
+
+        Do not add a gufo:Kind of gufo:Object to give the spine a class.
+        Follow gufo-harness/docs/gufo-use-rules.md for the gUFO stereotype of each class.
+        Do not paste specification text.
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in https://hiltonroscoe.com/ns/gufo/markup#.
+        infoset:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+infoset:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

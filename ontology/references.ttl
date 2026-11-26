@@ -1,0 +1,63 @@
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation records. This module imports the citation vocabulary.
+# The spine does not. These properties are bookkeeping, not the domain T-box.
+# The edition test compares cit:citedEdition with cit:modeledEdition.
+# Where they differ, the file list must not owl:imports the modeled ontology.
+# Latest version is not an edition match, so it is not copied into either string.
+
+<https://hiltonroscoe.com/ns/gufo/infoset#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/infoset#> ;
+    dc:title "gUFO-XML Information Set citation records"@en ;
+    rdfs:comment "T2 for XML 1.0 and Namespaces in XML. T4 for the other incorporated documents. No wave-0 import whose edition test fails."@en .
+
+infoset:recommendation a markup:Recommendation ;
+    rdfs:label "XML Information Set (Second Edition), 4 February 2004"@en ;
+    rdfs:comment "The pinned recommendation. No corrigendum is in force for this pin."@en .
+
+infoset:xml10ThirdEdition a markup:ReferencedPublication ;
+    rdfs:label "XML 1.0 (Third Edition), 4 February 2004"@en ;
+    cit:citedEdition "XML 1.0 (Third Edition), 4 February 2004" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "The normative entry names this dated edition and also gives the undated address of the latest version. That address is not the Fifth Edition."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 (Fifth Edition, 26 November 2008)" .
+
+infoset:namespaces1999 a markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML, 14 January 1999"@en ;
+    cit:citedEdition "Namespaces in XML, 14 January 1999" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:comment "The normative entry names the recommendation of 14 January 1999 and gives the undated address of the latest version. That address is not the Third Edition of 8 December 2009."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#> cit:modeledEdition "Namespaces in XML 1.0 (Third Edition, 8 December 2009)" .
+
+infoset:xml11 a markup:ReferencedPublication ;
+    rdfs:label "XML 1.1, 4 February 2004"@en ;
+    cit:citedEdition "XML 1.1, 4 February 2004" ;
+    rdfs:comment "A cited alternative. No ontology of this edition is imported, and the XML 1.0 ontology is not used under this name."@en .
+
+infoset:namespaces11 a markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML 1.1, 4 February 2004"@en ;
+    cit:citedEdition "Namespaces in XML 1.1, 4 February 2004" ;
+    rdfs:comment "A cited alternative. The Namespaces 1.0 ontology is not an import and is not a model of this edition."@en .
+
+infoset:iso10646 a markup:ReferencedPublication ;
+    rdfs:label "ISO/IEC 10646, latest version as cited"@en ;
+    cit:citedEdition "ISO/IEC 10646-1:2000 and ISO/IEC 10646-2:2001, or a later edition" ;
+    rdfs:comment "The entry points at the latest version. That is not an edition match. The character-code chart is not axiomatized. The text is not pinned locally."@en .
+
+infoset:xmlBase2000 a markup:ReferencedPublication ;
+    rdfs:label "XML Base, February 2000"@en ;
+    cit:citedEdition "XML Base, February 2000" ;
+    rdfs:comment "The cited edition is February 2000. This module does not import an ontology of XML Base."@en .
+
+infoset:rfc2119 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2119, March 1997"@en ;
+    cit:citedEdition "RFC 2119, March 1997" .

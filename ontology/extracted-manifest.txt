@@ -1,0 +1,38 @@
+FILE references/REC-xml-infoset-20040204.html
+SECTIONS
+xml-information-set-second-edition		XML Information Set  (Second Edition) 
+w3c-recommendation-4-february-2004	xml-information-set-second-edition	W3C Recommendation 4 February 2004
+abstract	xml-information-set-second-edition	 Abstract 
+status-of-this-document	xml-information-set-second-edition	 Status of this Document
+contents	xml-information-set-second-edition	 Contents 
+1-introduction	xml-information-set-second-edition	 1. Introduction  
+xml-versions	1-introduction	 XML Versions 
+namespaces	1-introduction	 Namespaces 
+entities	1-introduction	 Entities 
+end-of-line-handling	1-introduction	 End-of-Line Handling 
+base-uris	1-introduction	 Base URIs 
+unknown-and-no-value	1-introduction	 ``Unknown'' and ``No Value'' 
+inconsistencies-resulting-from-invalidity	1-introduction	 Inconsistencies Resulting from Invalidity 
+synthetic-infosets	1-introduction	 Synthetic Infosets 
+2-information-items	xml-information-set-second-edition	 2. Information Items 
+2-1-the-document-information-item	2-information-items	 2.1. The Document Information Item 
+2-2-element-information-items	2-information-items	 2.2. Element Information Items 
+2-3-attribute-information-items	2-information-items	 2.3. Attribute Information Items 
+2-4-processing-instruction-information-items	2-information-items	 2.4. Processing Instruction Information Items 
+2-5-unexpanded-entity-reference-information-items	2-information-items	 2.5. Unexpanded Entity Reference Information Items 
+2-6-character-information-items	2-information-items	 2.6. Character Information Items 
+2-7-comment-information-items	2-information-items	 2.7. Comment Information Items 
+2-8-the-document-type-declaration-information-item	2-information-items	 2.8. The Document Type Declaration Information Item 
+2-9-unparsed-entity-information-items	2-information-items	 2.9. Unparsed Entity Information Items 
+2-10-notation-information-items	2-information-items	 2.10. Notation Information Items 
+2-11-namespace-information-items	2-information-items	 2.11. Namespace Information Items 
+3-conformance	xml-information-set-second-edition	 3. Conformance 
+appendix-a-references	xml-information-set-second-edition	 Appendix A. References 
+normative-references	appendix-a-references	 Normative References 
+ISO10646	appendix-a-references	 Informative References 
+appendix-b-xml-reporting-requirements-informative	xml-information-set-second-edition	 Appendix B:  XML   Reporting Requirements (informative) 
+appendix-c-example-informative	xml-information-set-second-edition	 Appendix C: Example (informative) 
+appendix-d-what-is-not-in-the-information-set	xml-information-set-second-edition	 Appendix D: What is not in the Information Set 
+appendix-e-rdf-schema-informative	xml-information-set-second-edition	 Appendix E: RDF Schema (informative) 
+PRODUCTIONS
+PROVISIONS

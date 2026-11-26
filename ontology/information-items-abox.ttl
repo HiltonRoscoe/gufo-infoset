@@ -1,0 +1,12 @@
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/infoset#information-items-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/infoset#information-items> ;
+    dc:title "gUFO-XML Information Set information item examples"@en ;
+    rdfs:comment "One element information item. The competency question asks that it is an information item. It is not asserted to be an XML element."@en .
+
+infoset:exampleElementItem a infoset:ElementInformationItem ;
+    rdfs:label "example element information item"@en .

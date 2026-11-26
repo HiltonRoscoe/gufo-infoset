@@ -1,0 +1,89 @@
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/infoset#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-XML Information Set Phase 1 competency questions"@en ;
+    rdfs:comment "The spine imports gUFO and markup. An element information item is an information item and an abstract individual. It is not a subclass of an element. Same-idea pairs use markup:alignsWith. The negative is the disjointness of an information item and an information set."@en .
+
+<https://hiltonroscoe.com/ns/gufo/infoset#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/infoset#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/infoset#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/infoset#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/infoset#cq-element-item-is-item> a cq:Question ;
+    cq:id "element-item-is-information-item" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        ASK {
+          <https://hiltonroscoe.com/ns/gufo/infoset#exampleElementItem>
+            a <https://hiltonroscoe.com/ns/gufo/infoset#InformationItem>
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/infoset#cq-element-aligns> a cq:Question ;
+    cq:id "element-item-aligns-with-xml-element" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK {
+          <https://hiltonroscoe.com/ns/gufo/infoset#ElementInformationItem>
+            markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xml#Element>
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/infoset#cq-document-aligns> a cq:Question ;
+    cq:id "document-item-aligns-with-xml-document" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK {
+          <https://hiltonroscoe.com/ns/gufo/infoset#DocumentInformationItem>
+            markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xml#Document>
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/infoset#cq-item-abstract> a cq:Question ;
+    cq:id "information-item-is-abstract-individual" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK {
+          <https://hiltonroscoe.com/ns/gufo/infoset#InformationItem>
+            rdfs:subClassOf <http://purl.org/nemo/gufo#AbstractIndividual>
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/infoset#cq-item-disjoint-set> a cq:Question ;
+    cq:id "information-item-disjoint-information-set" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left <https://hiltonroscoe.com/ns/gufo/infoset#InformationItem> ;
+    cq:right <https://hiltonroscoe.com/ns/gufo/infoset#InformationSet> .
