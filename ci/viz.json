@@ -1,0 +1,8 @@
+{
+  "title": "gufo-infoset",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "alignment": "alignment.ttl",
+    "information-items": "information-items.ttl"
+  }
+}
